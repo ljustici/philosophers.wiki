@@ -46,19 +46,42 @@ The usleep() function suspends execution of the calling thread for (at least) us
 [https://linuxhint.com/gettimeofday_c_language/](https://linuxhint.com/gettimeofday_c_language/)
 
 # pthread_create
-tba
+```
+#include <[pthread.h](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread.h.html)>
+
+int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
+    void *(*start_routine)(void*), void *arg);
+
+```
+
+The pthread_create() function is used to create a new thread, with attributes specified by attr, within a process. If attr is NULL, the default attributes are used. If the attributes specified by attr are modified later, the thread's attributes are not affected. Upon successful completion, pthread_create() stores the ID of the created thread in the location referenced by thread. 
+
+If successful, the pthread_create() function returns zero. Otherwise, an error number is returned to indicate the error. 
+
+The thread is created executing start_routine with arg as its sole argument. If the start_routine returns, the effect is as if there was an implicit call to [pthread_exit()](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread_exit.html) using the return value of start_routine as the exit status. Note that the thread in which main() was originally invoked differs from this. When it returns from main(), the effect is as if there was an implicit call to [exit()](https://pubs.opengroup.org/onlinepubs/7908799/xsh/exit.html) using the return value of main() as the exit status.
 
 # pthread_detach
 tba
 
 # pthread_join
-tba
+
+`int pthread_join(pthread_t thread, void **value_ptr);`
+
+The pthread_join() function suspends execution of the calling thread until the target thread terminates, unless the target thread has already terminated. On return from a successful pthread_join() call with a non-NULL value_ptr argument, the value passed to [pthread_exit()](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread_exit.html) by the terminating thread is made available in the location referenced by value_ptr. When a pthread_join() returns successfully, the target thread has been terminated. The results of multiple simultaneous calls to pthread_join() specifying the same target thread are undefined. If the thread calling pthread_join() is canceled, then the target thread will not be detached.
+If successful, the pthread_join() function returns zero. Otherwise, an error number is returned to indicate the error. 
 
 # pthread_mutex_init
-tba
+`int pthread_mutex_init(pthread_mutex_t *mutex, const pthread_mutexattr_t *attr);`
+The pthread_mutex_init() function initialises the mutex referenced by mutex with attributes specified by attr. If attr is NULL, the default mutex attributes are used; the effect is the same as passing the address of a default mutex attributes object. Upon successful initialisation, the state of the mutex becomes initialised and unlocked.
+
+Attempting to initialise an already initialised mutex results in undefined behaviour. 
+
+If successful, it returns zero.
 
 # pthread_mutex_destroy
-tba
+`int pthread_mutex_destroy(pthread_mutex_t *mutex);`
+
+If successful, it returns zero.
 
 # thread_mutex_lock
 tba
