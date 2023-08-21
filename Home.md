@@ -83,8 +83,9 @@ value_ptr: a pointer towards a variable that can contain the return value of the
 ### usleep
 The usleep() function suspends execution of the calling thread for (at least) usec microseconds.  The sleep may be lengthened slightly by any system activity or by the time spent processing the call or by the granularity of system timers. It returns 0 on success.  On error, -1 is returned, with [errno](https://man7.org/linux/man-pages/man3/errno.3.html) set to indicate the error.
 
-### gettimeofday
-[https://linuxhint.com/gettimeofday_c_language/](https://linuxhint.com/gettimeofday_c_language/) pthread_mutex_init
+### pthread_mutex_init
+[https://linuxhint.com/gettimeofday_c_language/](https://linuxhint.com/gettimeofday_c_language/) 
+
 `int pthread_mutex_init(pthread_mutex_t *mutex, const pthread_mutexattr_t *attr);`
 
 
@@ -110,3 +111,29 @@ The usleep() function suspends execution of the calling thread for (at least) us
 
 ### gettimeofday
 [https://linuxhint.com/gettimeofday_c_language/](https://linuxhint.com/gettimeofday_c_language/)
+
+
+### pthread_attr_t struct
+
+[http://www.qnx.com/developers/docs/qnxcar2/index.jsp?topic=%2Fcom.qnx.doc.neutrino.getting_started%2Ftopic%2Fs1_procs_thread_attr.html](http://www.qnx.com/developers/docs/qnxcar2/index.jsp?topic=%2Fcom.qnx.doc.neutrino.getting_started%2Ftopic%2Fs1_procs_thread_attr.html)
+
+typedef struct {
+    int                 __flags;
+    size_t              __stacksize;
+    void                *__stackaddr;
+    void                (*__exitfunc)(void *status);
+    int                 __policy;
+    struct sched_param  __param;
+    unsigned            __guardsize;
+} pthread_attr_t;
+
+Basically, the fields are used as follows:
+
+__flags
+    Non-numerical (Boolean) characteristics (e.g., whether the thread should run "detached" or "joinable"). 
+__stacksize, __stackaddr, and __guardsize
+    Stack specifications. 
+__exitfunc
+    Function to execute at thread exit. 
+__policy and __param
+    Scheduling parameters. 
