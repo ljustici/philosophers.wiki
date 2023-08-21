@@ -40,10 +40,10 @@ It's a way to simply set a portion of memory to a certain value.
 
 
 # usleep
-tba
+The usleep() function suspends execution of the calling thread for (at least) usec microseconds.  The sleep may be lengthened slightly by any system activity or by the time spent processing the call or by the granularity of system timers. It returns 0 on success.  On error, -1 is returned, with [errno](https://man7.org/linux/man-pages/man3/errno.3.html) set to indicate the error.
 
 # gettimeofday
-tba
+[https://linuxhint.com/gettimeofday_c_language/](https://linuxhint.com/gettimeofday_c_language/)
 
 # pthread_create
 tba
