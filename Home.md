@@ -117,6 +117,8 @@ The usleep() function suspends execution of the calling thread for (at least) us
 
 [http://www.qnx.com/developers/docs/qnxcar2/index.jsp?topic=%2Fcom.qnx.doc.neutrino.getting_started%2Ftopic%2Fs1_procs_thread_attr.html](http://www.qnx.com/developers/docs/qnxcar2/index.jsp?topic=%2Fcom.qnx.doc.neutrino.getting_started%2Ftopic%2Fs1_procs_thread_attr.html)
 
+```
+
 typedef struct {
     int                 __flags;
     size_t              __stacksize;
@@ -127,7 +129,11 @@ typedef struct {
     unsigned            __guardsize;
 } pthread_attr_t;
 
+```
+
 Basically, the fields are used as follows:
+
+```
 
 __flags
     Non-numerical (Boolean) characteristics (e.g., whether the thread should run "detached" or "joinable"). 
@@ -137,3 +143,5 @@ __exitfunc
     Function to execute at thread exit. 
 __policy and __param
     Scheduling parameters. 
+
+```
