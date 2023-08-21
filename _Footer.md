@@ -1,1 +1,1 @@
-By ljustici and sources indicated in each section.
+By ljustici and sources specified in each section.
