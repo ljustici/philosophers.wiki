@@ -24,6 +24,7 @@ The C library function void *memset(void *str, int c, size_t n) copies the chara
 memset is a common way to set a memory region to 0 regardless of the data type.
 
 ```
+
 struct Size {
     int width;
     int height;
@@ -32,6 +33,7 @@ struct Size {
 struct Size someSize;
 
 memset(&someSize, 0, sizeof(someSize));
+
 ```
 
 It's a way to simply set a portion of memory to a certain value.
