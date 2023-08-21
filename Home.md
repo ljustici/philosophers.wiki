@@ -66,6 +66,10 @@ If successful, the pthread_create() function returns zero. Otherwise, an error n
 
 The thread is created executing start_routine with arg as its sole argument. If the start_routine returns, the effect is as if there was an implicit call to [pthread_exit()](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread_exit.html) using the return value of start_routine as the exit status. Note that the thread in which main() was originally invoked differs from this. When it returns from main(), the effect is as if there was an implicit call to [exit()](https://pubs.opengroup.org/onlinepubs/7908799/xsh/exit.html) using the return value of main() as the exit status.
 
+pthread_t is the data type used to uniquely identify a thread. It is returned by pthread_create() and used by the application in function calls that require a thread identifier.
+
+The thread is created running start_routine, with arg as the only argument. If pthread_create() completes successfully, thread will contain the ID of the created thread. If it fails, no new thread is created, and the contents of the location referenced by thread are undefined.
+
 ### pthread_detach
 tba
 
