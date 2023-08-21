@@ -22,6 +22,10 @@ Threads don’t have the strict parent-child hierarchy that processes do. Rather
 
 Additionally, any thread can read and write to the same virtual memory, which makes communication between threads much easier than communication between processes.
 
+## Notes
+
+In order to see the result of a thread's doings, it has to be joined to the main thread.
+
 ## C functions overview
 
 ### memset
