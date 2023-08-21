@@ -12,7 +12,7 @@ pthread_detach, pthread_join, pthread_mutex_init,
 pthread_mutex_destroy, pthread_mutex_lock,
 pthread_mutex_unlock
 
-# memset
+### memset
 The C library function void *memset(void *str, int c, size_t n) copies the character c (an unsigned char) to the first n characters of the string pointed to, by the argument str.
 
     str − This is a pointer to the block of memory to fill.
@@ -39,13 +39,7 @@ memset(&someSize, 0, sizeof(someSize));
 It's a way to simply set a portion of memory to a certain value.
 
 
-# usleep
-The usleep() function suspends execution of the calling thread for (at least) usec microseconds.  The sleep may be lengthened slightly by any system activity or by the time spent processing the call or by the granularity of system timers. It returns 0 on success.  On error, -1 is returned, with [errno](https://man7.org/linux/man-pages/man3/errno.3.html) set to indicate the error.
-
-# gettimeofday
-[https://linuxhint.com/gettimeofday_c_language/](https://linuxhint.com/gettimeofday_c_language/)
-
-# pthread_create
+### pthread_create
 ```
 #include <[pthread.h](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread.h.html)>
 
@@ -60,10 +54,10 @@ If successful, the pthread_create() function returns zero. Otherwise, an error n
 
 The thread is created executing start_routine with arg as its sole argument. If the start_routine returns, the effect is as if there was an implicit call to [pthread_exit()](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread_exit.html) using the return value of start_routine as the exit status. Note that the thread in which main() was originally invoked differs from this. When it returns from main(), the effect is as if there was an implicit call to [exit()](https://pubs.opengroup.org/onlinepubs/7908799/xsh/exit.html) using the return value of main() as the exit status.
 
-# pthread_detach
+### pthread_detach
 tba
 
-# pthread_join
+### pthread_join
 
 `int pthread_join(pthread_t thread, void **value_ptr);`
 
@@ -80,13 +74,19 @@ Attempting to initialise an already initialised mutex results in undefined behav
 
 If successful, it returns zero.
 
-# pthread_mutex_destroy
+### pthread_mutex_destroy
 `int pthread_mutex_destroy(pthread_mutex_t *mutex);`
 
 If successful, it returns zero.
 
-# thread_mutex_lock
+### thread_mutex_lock
 tba
 
-# pthread_mutex_unlock
+### pthread_mutex_unlock
 tba
+
+### usleep
+The usleep() function suspends execution of the calling thread for (at least) usec microseconds.  The sleep may be lengthened slightly by any system activity or by the time spent processing the call or by the granularity of system timers. It returns 0 on success.  On error, -1 is returned, with [errno](https://man7.org/linux/man-pages/man3/errno.3.html) set to indicate the error.
+
+### gettimeofday
+[https://linuxhint.com/gettimeofday_c_language/](https://linuxhint.com/gettimeofday_c_language/)
