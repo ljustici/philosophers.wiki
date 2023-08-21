@@ -1,1 +1,1 @@
-By ljustici
+By ljustici and sources indicated in each section.
