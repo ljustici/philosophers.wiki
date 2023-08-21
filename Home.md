@@ -73,6 +73,7 @@ If successful, the pthread_join() function returns zero. Otherwise, an error num
 # pthread_mutex_init
 `int pthread_mutex_init(pthread_mutex_t *mutex, const pthread_mutexattr_t *attr);`
 
+
 The pthread_mutex_init() function initialises the mutex referenced by mutex with attributes specified by attr. If attr is NULL, the default mutex attributes are used; the effect is the same as passing the address of a default mutex attributes object. Upon successful initialisation, the state of the mutex becomes initialised and unlocked.
 
 Attempting to initialise an already initialised mutex results in undefined behaviour. 
